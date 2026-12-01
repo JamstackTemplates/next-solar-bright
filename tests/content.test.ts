@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
+import { business, headline } from '../content/business.ts';
 import { installs, validateInstalls } from '../content/installs.ts';
 import { addOns, packages, validatePackages } from '../content/packages.ts';
 import { processSteps, validateProcess } from '../content/process.ts';
@@ -10,7 +10,7 @@ import { validateHours } from '../lib/hours.ts';
 import { businessStructuredData, faqStructuredData, jsonLd } from '../lib/structured-data.ts';
 
 test('business content has actionable required fields and valid hours', () => {
-  for (const key of ['name', 'tagline', 'introduction', 'email', 'phone'] as const) {
+  for (const key of ['name', 'introduction', 'email'] as const) {
     assert.ok(business[key].trim(), `business.${key}: required`);
   }
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
@@ -18,9 +18,9 @@ test('business content has actionable required fields and valid hours', () => {
   assert.ok(business.enquiries.introduction.trim(), 'business.enquiries.introduction: required');
   assert.ok(business.enquiries.usefulToInclude.length >= 4, 'business.enquiries.usefulToInclude: include message guidance');
   for (const tip of business.enquiries.usefulToInclude) assert.ok(tip.trim(), 'business.enquiries.usefulToInclude: empty tip');
-  assert.ok(business.serviceArea.length >= 3, 'business.serviceArea: expected regions');
-  assert.match(business.sampleNotice, /Sample business for the Jamstacks gallery/);
-  assert.doesNotThrow(() => validateHours(business.hours));
+  assert.ok(headline.trim(), 'homepage headline: required');
+  assert.ok(business.serviceArea.every(area => area.region.trim()));
+  if (business.hours.length) assert.doesNotThrow(() => validateHours(business.hours));
 });
 
 test('packages and add-ons pass validation and invalid edits name the offending id', () => {
@@ -130,8 +130,13 @@ test('savings assumptions, dial frames and install steps validate cleanly', () =
 test('structured data emits HomeAndConstructionBusiness offers and FAQPage derived from content', () => {
   const biz = businessStructuredData();
   assert.equal(biz['@type'], 'HomeAndConstructionBusiness');
-  assert.equal(biz.areaServed.length, business.serviceArea.length);
-  assert.equal(biz.openingHoursSpecification.length, 6);
+  assert.equal(biz.name, business.name);
+  assert.equal(biz.slogan, headline);
+  assert.equal(biz.telephone, business.phone || undefined);
+  assert.equal(biz.address?.addressLocality, business.location?.locality);
+  assert.equal(biz.address?.streetAddress, business.location?.street || undefined);
+  assert.deepEqual(biz.areaServed?.map(area => area.name), business.serviceArea.length ? business.serviceArea.map(area => area.region) : undefined);
+  assert.equal(biz.openingHoursSpecification?.length, business.hours.filter(entry => entry.opens).length || undefined);
   assert.equal(biz.makesOffer.length, packages.length);
   for (const offer of biz.makesOffer) {
     assert.equal(offer.priceCurrency, 'AUD');

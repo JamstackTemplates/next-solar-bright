@@ -1,7 +1,8 @@
-import { business } from '../content/business.ts';
+import { business, headline } from '../content/business.ts';
 import { packages, type PackageAvailability } from '../content/packages.ts';
 import { rebates } from '../content/rebates.ts';
 import { absoluteUrl } from './paths.ts';
+import { site } from './site.ts';
 
 function schemaAvailability(availability: PackageAvailability): string {
   switch (availability) {
@@ -17,35 +18,37 @@ function schemaAvailability(availability: PackageAvailability): string {
 export function businessStructuredData() {
   const url = absoluteUrl('/');
   const packagesUrl = absoluteUrl('/packages/');
+  const { location } = business;
+  const openHours = business.hours.filter(entry => entry.opens && entry.closes);
 
   return {
     '@context': 'https://schema.org',
     '@type': 'HomeAndConstructionBusiness',
     name: business.name,
-    description: business.introduction,
+    description: site.description || business.introduction,
+    slogan: headline,
     email: business.email,
     ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
-    address: {
+    ...(location ? { address: {
       '@type': 'PostalAddress',
-      streetAddress: business.location.landmark,
-      addressLocality: business.location.locality,
-      addressRegion: business.location.region,
-      postalCode: business.location.postalCode,
-      addressCountry: business.location.country,
-    },
-    areaServed: business.serviceArea.map(area => ({
+      ...(location.street ? { streetAddress: location.street } : {}),
+      addressLocality: location.locality,
+      ...(location.region ? { addressRegion: location.region } : {}),
+      ...(location.postalCode ? { postalCode: location.postalCode } : {}),
+      addressCountry: location.country,
+    } } : {}),
+    ...(business.serviceArea.length ? { areaServed: business.serviceArea.map(area => ({
       '@type': 'AdministrativeArea',
-      name: `${area.region} (${area.places})`,
-    })),
-    openingHoursSpecification: business.hours
-      .filter(entry => entry.opens && entry.closes)
-      .map(entry => ({
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: `https://schema.org/${entry.day}`,
-        opens: entry.opens,
-        closes: entry.closes,
-      })),
+      name: area.region,
+      ...(area.places ? { description: area.places } : {}),
+    })) } : {}),
+    ...(openHours.length ? { openingHoursSpecification: openHours.map(entry => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: `https://schema.org/${entry.day}`,
+      opens: entry.opens,
+      closes: entry.closes,
+    })) } : {}),
     makesOffer: packages.map(pkg => ({
       '@type': 'Offer',
       name: pkg.name,

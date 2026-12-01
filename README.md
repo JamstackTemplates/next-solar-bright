@@ -12,7 +12,7 @@ A sunny, 1970s sun-poster-inspired static Next.js website for residential solar 
 | `/packages/` | Filterable rooftop package rack (All / Panels / Batteries / Panels + battery, URL-hash synced), sticky comparison spec table, hardware-shelf add-ons, standard inclusions and pricing note |
 | `/savings/` | Interactive Sun-path Dial (6 time frames with keyboard radio-group semantics), Use / Store / Export tariff explainer, illustrative savings estimator, assumptions table and roof-orientation compass rose |
 | `/rebates/` | Grouped `<details>` certificate-slip FAQ, review date badge, Clean Energy Regulator link and `FAQPage` JSON-LD |
-| `/contact/` | Hosted Jamstacks enquiry form (or email fallback when unconfigured), roof-check clipboard checklist, always-visible email with copy button, phone, Adelaide hours with live `OpenBadge` and 3-step next-steps strip |
+| `/contact/` | Hosted Jamstacks enquiry form (or email fallback when unconfigured), roof-check clipboard checklist, always-visible email with copy button, optional phone and office hours with live `OpenBadge` and 3-step next-steps strip |
 | `/404.html` | "This page is in the shade." static error page with links to Home, Packages and Contact |
 
 ## Make it yours (file ownership)
@@ -20,7 +20,7 @@ A sunny, 1970s sun-poster-inspired static Next.js website for residential solar 
 | File | Owns |
 | --- | --- |
 | `content/packages.ts` | Packages (`fromPriceAud`, `availability`, `availabilityNote`, `featured`, specs), add-ons and validation rules |
-| `content/business.ts` | Business name, email, phone, Adelaide location note, service areas, weekly phone hours and Contact checklist |
+| `content/business.ts` | Homepage headline and introduction, email, phone, business base, service areas, office hours and Contact checklist |
 | `content/savings.ts` | Illustrative tariff/yield assumptions (`importRateAudPerKwh`, `feedInAudPerKwh`, `dailyYieldKwhPerKw`, `selfUseShare`) and Sun-path Dial frames |
 | `content/rebates.ts` | `lastReviewed` date, FAQ categories and answers (never state current dollar rebate amounts as fact) |
 | `content/installs.ts` | Recent residential installs displayed as job tags on Home |
@@ -31,6 +31,11 @@ A sunny, 1970s sun-poster-inspired static Next.js website for residential solar 
 | `lib/savings-estimator.ts` | Pure tested savings & payback estimator logic |
 | `lib/structured-data.ts` | `HomeAndConstructionBusiness` (with `makesOffer`, `areaServed`, `openingHoursSpecification`) and `FAQPage` JSON-LD |
 | `app/sitemap.ts` | Public static routes included in `sitemap.xml` |
+
+Use the Jamstacks setup form to set the business name, search description, time zone and contact
+details. The service area field accepts one area per line with optional notes after a vertical bar
+(`Region | suburbs`). The business base can be a town or city, with the street line added when
+appropriate. The address and hours display is shared in `components/solar-details.tsx`.
 
 ### Common owner edit: update a package price or stock status
 
@@ -82,7 +87,7 @@ npm start -- --base /preview --port 3000
 ```json
 {
   "name": "Sunward Solar",
-  "description": "Sunward Solar installs fixed-price solar panel and home battery packages across Adelaide. See what solar could save you, how rebates work, and request a free quote.",
+  "description": "Explore residential solar panels and home battery packages, compare system sizes and request a written installation quote.",
   "domain": "next-solar-bright.jamstacks.net",
   "timeZone": "Australia/Adelaide",
   "jamstacks": {

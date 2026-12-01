@@ -4,12 +4,13 @@ import { AddOnsShelf, IncludesAndPricingBand } from '../../components/page-secti
 import { PackagesRackAndTable } from '../../components/packages-rack';
 import { QuoteBand } from '../../components/quote-band';
 import { SunriseHorizonDivider } from '../../components/artwork';
+import { showAdelaideExample } from '../../content/business';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Packages',
   description:
-    'Compare fixed-price solar panel, home battery and bundle packages for Adelaide homes. All “from” prices include GST and are shown after the federal STC point-of-sale discount.',
+    'Compare fixed-price solar panel, home battery and bundle packages for homes. All “from” prices include GST and are shown after the federal STC point-of-sale discount.',
   alternates: { canonical: absoluteUrl('/packages/') },
 };
 
@@ -18,8 +19,10 @@ export default function PackagesPage() {
     <>
       <PageHead eyebrow="Solar &amp; battery packages" title="Pick your patch of sun" detail="rack">
         <p>
-          Every package below is a complete residential install by our own Adelaide crew. Filter by
-          panels, batteries or bundles, then compare every spec side by side.
+          {showAdelaideExample
+            ? 'Every package below is a complete residential installation.'
+            : 'The package prices, specifications and inclusions below use Australian examples.'}{' '}
+          Filter by panels, batteries or bundles, then compare every spec side by side.
         </p>
       </PageHead>
 
@@ -48,7 +51,7 @@ export default function PackagesPage() {
         includesHeading={
           <div>
             <p className="eyebrow">Standard across the board</p>
-            <h2 className="mt-1.5 text-3xl text-ink sm:text-4xl">What every install includes</h2>
+            <h2 className="mt-1.5 text-3xl text-ink sm:text-4xl">{showAdelaideExample ? 'What every install includes' : 'Example installation inclusions'}</h2>
             <p className="mt-2 text-base text-muted">
               No hidden mounting surcharges for standard single-storey tin or tile roofs, and no
               third-party sub-contractors.

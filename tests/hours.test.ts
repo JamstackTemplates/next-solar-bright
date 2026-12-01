@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
-import { DAYS, openingLabel, phoneOpeningLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { DAYS, openingLabel, parseOpeningHours, phoneOpeningLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
 
 const hours: OpeningHours[] = DAYS.map(day => (day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' }));
 const at = (date: string, zone = 'America/New_York') => openingLabel(hours, zone, new Date(date));
@@ -20,6 +19,7 @@ test('closed weekdays and week wrap find the next service', () => {
 });
 
 test('missing/invalid zones stay neutral and DST changes preserve local service times', () => {
+  assert.equal(openingLabel([], 'UTC'), 'See opening hours');
   assert.equal(at('2026-11-17T14:00:00Z', ''), 'See opening hours');
   assert.equal(at('2026-11-17T14:00:00Z', 'Mars/Base'), 'See opening hours');
   assert.equal(at('2026-03-08T12:59:00Z'), 'Closed · opens today at 09:00');
@@ -37,7 +37,8 @@ test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
   assert.throws(() => validateHours(hours.map(x => (x.day === 'Tuesday' ? { ...x, closes: undefined } : x))), /Tuesday/);
 });
 
-const adelaide = (isoUtc: string) => phoneOpeningLabel(business.hours, 'Australia/Adelaide', new Date(isoUtc));
+const exampleHours = parseOpeningHours('Mo-Fr 08:00–17:30; Sa 09:00–12:00');
+const adelaide = (isoUtc: string) => phoneOpeningLabel(exampleHours, 'Australia/Adelaide', new Date(isoUtc));
 
 test('Sunward Solar Australia/Adelaide phone hours: Friday, Saturday and Sunday boundaries', () => {
   // Winter ACST (UTC+9:30): Friday 2026-07-10

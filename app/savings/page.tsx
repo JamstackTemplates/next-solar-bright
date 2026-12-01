@@ -15,7 +15,7 @@ import { absoluteUrl } from '../../lib/paths';
 export const metadata: Metadata = {
   title: 'Savings',
   description:
-    'See how solar panels and home batteries cut Adelaide power bills across the day, explore our interactive sun-path dial, and try the illustrative savings estimator.',
+    'See how solar panels and home batteries can affect power costs across the day, explore our interactive sun-path dial, and try the illustrative savings estimator.',
   alternates: { canonical: absoluteUrl('/savings/') },
 };
 
@@ -55,7 +55,7 @@ export default function SavingsPage() {
     <>
       <PageHead eyebrow="Solar &amp; battery numbers" title="Where the savings come from" detail="dial">
         <p>
-          No mysterious spreadsheets or inflated promises. Spin the sun across an Adelaide day, see
+          No mysterious spreadsheets or inflated promises. Spin the sun across a sample day, see
           the real gap between self-use and exports, and test an illustrative sample on your bill.
         </p>
       </PageHead>

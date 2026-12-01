@@ -5,7 +5,9 @@ import { SolarIcon } from '../../components/icons';
 import { JamstacksSupportForm } from '../../components/jamstacks-support-form';
 import { OpenBadge } from '../../components/open-badge';
 import { PageHead } from '../../components/page-head';
-import { business } from '../../content/business';
+import { baseAddressLines, OfficeHours } from '../../components/solar-details';
+import { TimeZoneNote } from '../../components/time-zone-note';
+import { business, phoneHref } from '../../content/business';
 import { absoluteUrl } from '../../lib/paths';
 import { site } from '../../lib/site';
 
@@ -41,7 +43,9 @@ const NEXT_STEPS = [
 
 export default function ContactPage() {
   const hosted = Boolean(site.jamstacksSite && site.jamstacksEmbedUrl);
-  const telHref = `tel:${business.phone.replace(/[^\d+]/g, '')}`;
+  const hasHours = business.hours.length > 0;
+  const hasArea = business.serviceArea.length > 0;
+  const hasLocation = Boolean(baseAddressLines) || hasArea;
 
   return (
     <>
@@ -62,7 +66,7 @@ export default function ContactPage() {
             </div>
             <h2 className="mt-1.5 text-2xl text-ink sm:text-3xl">Tell us about your home</h2>
             <p className="mt-2 text-sm text-muted">
-              Quotes, roof checks and install dates are confirmed only when Sunward Solar replies
+              Quotes, roof checks and install dates are confirmed only when {business.name} replies
               in writing.
             </p>
 
@@ -137,71 +141,52 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Phone, hours, open-now badge & service area band */}
-      <section aria-labelledby="direct-details-heading" className="grain-band bg-bg pb-12">
+      {(business.phone || hasHours || hasLocation) && <section aria-labelledby="direct-details-heading" className="grain-band bg-bg pb-12">
         <div className="wrap">
-          <h2 id="direct-details-heading" className="sr-only">
-            Phone, hours and Adelaide service area
-          </h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            <div className="poster-card p-6">
+          <h2 id="direct-details-heading" className="sr-only">Business contact details</h2>
+          <div className="grid gap-6 md:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
+            {business.phone && <div className="poster-card p-6">
               <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-accent-ink">
                 <SolarIcon name="phone" className="w-4 h-4" />
-                <span>Call the Adelaide team</span>
+                <span>Call the team</span>
               </div>
               <p className="mt-3">
-                <a
-                  href={telHref}
-                  className="font-display text-3xl text-ink no-underline hover:text-accent-ink hover:underline"
-                >
+                <a href={phoneHref} className="font-display text-3xl text-ink no-underline wrap-anywhere hover:text-accent-ink hover:underline">
                   {business.phone}
                 </a>
               </p>
-              <div className="mt-4">
-                <OpenBadge hours={business.hours} />
-              </div>
-            </div>
+              {hasHours && <div className="mt-4"><OpenBadge hours={business.hours} /></div>}
+            </div>}
 
-            <div className="poster-card p-6">
+            {hasHours && <div className="poster-card p-6">
               <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-accent-ink">
                 <SolarIcon name="clock" className="w-4 h-4" />
-                <span>Phone &amp; office hours</span>
+                <span>{business.phone ? 'Phone & office hours' : 'Office hours'}</span>
               </div>
-              <dl className="mt-3 space-y-1.5 font-mono text-sm text-ink">
-                <div className="flex justify-between gap-4">
-                  <dt className="text-muted">Mon – Fri</dt>
-                  <dd className="font-bold">8:00 am – 5:30 pm</dd>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <dt className="text-muted">Saturday</dt>
-                  <dd className="font-bold">9:00 am – 12:00 pm</dd>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <dt className="text-muted">Sunday</dt>
-                  <dd className="text-muted">Closed</dd>
-                </div>
-              </dl>
-              <p className="mt-3 text-xs text-muted">Adelaide local time (Australia/Adelaide).</p>
-            </div>
+              <OfficeHours className="mt-3 space-y-1.5 font-mono text-sm text-ink" />
+              <TimeZoneNote />
+            </div>}
 
-            <div className="poster-card p-6">
+            {hasLocation && <div className="poster-card p-6">
               <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-accent-ink">
                 <SolarIcon name="map-pin" className="w-4 h-4" />
-                <span>Service area</span>
+                <span>{hasArea ? 'Service area' : 'Business base'}</span>
               </div>
-              <p className="mt-2 font-semibold text-ink">{business.location.summary}</p>
-              <p className="mt-1 text-xs text-muted">{business.location.appointmentNote}</p>
-              <ul className="mt-3 space-y-1 text-sm text-muted">
+              {baseAddressLines && <address className="mt-2 font-semibold text-ink not-italic wrap-anywhere">
+                {baseAddressLines}
+                {business.appointmentNote && <p className="mt-1 text-xs font-normal text-muted">{business.appointmentNote}</p>}
+              </address>}
+              {hasArea && <ul className="mt-3 space-y-1 text-sm text-muted wrap-anywhere">
                 {business.serviceArea.map(area => (
                   <li key={area.id}>
-                    <strong className="text-ink">{area.region}:</strong> {area.places}
+                    <strong className="text-ink">{area.region}</strong>{area.places && <>: {area.places}</>}
                   </li>
                 ))}
-              </ul>
-            </div>
+              </ul>}
+            </div>}
           </div>
         </div>
-      </section>
+      </section>}
 
       <SunriseHorizonDivider variant="rising" topColor="var(--bg)" bottomColor="var(--surface)" />
 

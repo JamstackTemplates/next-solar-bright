@@ -9,6 +9,26 @@ export interface OpeningHours {
   /** Exclusive local HH:MM; overnight intervals are deliberately unsupported. */
   closes?: string;
 }
+export function parseOpeningHours(schedule: string): OpeningHours[] {
+  if (!schedule.trim()) return [];
+  const days = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+  const hours: OpeningHours[] = DAYS.map(day => ({ day }));
+  for (const entry of schedule.split(';')) {
+    const match = /^([A-Za-z]{2})(?:-([A-Za-z]{2}))? (\d{2}:\d{2})[–-](\d{2}:\d{2})$/.exec(entry.trim());
+    if (!match) throw new Error(`Invalid opening hours: ${entry.trim()}`);
+    const [, start, end, opens, closes] = match;
+    const first = days.indexOf(start);
+    const last = days.indexOf(end ?? start);
+    if (first < 0 || last < first) throw new Error(`Invalid opening days: ${entry.trim()}`);
+    for (let day = first; day <= last; day++) {
+      if (hours[day].opens) throw new Error(`Opening hours repeat ${hours[day].day}`);
+      hours[day] = { day: hours[day].day, opens, closes };
+    }
+  }
+  validateHours(hours);
+  return hours;
+}
+
 const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
 const minutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
 
@@ -34,6 +54,21 @@ export function formatTime12(hhmm: string): string {
   return `${hour12}:${min} ${period}`;
 }
 
+/** Group consecutive days with the same display hours. */
+export function summariseHours(hours: readonly OpeningHours[]) {
+  const groups: { first: Day; last: Day; window: string }[] = [];
+  for (const { day, opens, closes } of hours) {
+    const window = opens && closes ? `${formatTime12(opens)} – ${formatTime12(closes)}` : 'Closed';
+    const previous = groups.at(-1);
+    if (previous?.window === window) previous.last = day;
+    else groups.push({ first: day, last: day, window });
+  }
+  return groups.map(({ first, last, window }) => ({
+    days: first === last ? first : `${first.slice(0, 3)} – ${last.slice(0, 3)}`,
+    window,
+  }));
+}
+
 export interface OpeningStatus {
   state: 'open' | 'closed' | 'unknown';
   until?: string;
@@ -43,7 +78,7 @@ export interface OpeningStatus {
 
 /** Compute structured open/closed state in the business time zone. */
 export function openingStatus(hours: readonly OpeningHours[], timeZone: string, now = new Date()): OpeningStatus {
-  if (!timeZone) return { state: 'unknown' };
+  if (!timeZone || !hours.length) return { state: 'unknown' };
   validateHours(hours);
   let parts: Intl.DateTimeFormatPart[];
   try {

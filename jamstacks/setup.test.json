@@ -1,0 +1,29 @@
+{
+  "domain": "kowhaisolar.example",
+  "values": {
+    "name": "Kōwhai Solar",
+    "description": "Waikato installers of rooftop generation and backup storage. Compare options for your property and request an itemised quote.",
+    "timeZone": "Pacific/Auckland",
+    "headline": "Catch daylight. Keep it for later.",
+    "introduction": "Turn unused roof space into power for your home. We size panels & batteries around the way your household uses electricity.",
+    "email": "kiaora@kowhaisolar.example",
+    "phone": "+64 7 555 0128",
+    "serviceArea": "Hamilton | Rototuna, Hillcrest and Melville\nWaikato District | Ngāruawāhia, Huntly and Raglan\nWaipā District",
+    "address": {
+      "streetAddress": "37 Anglesea Street",
+      "addressLocality": "Hamilton",
+      "addressRegion": "Waikato",
+      "postalCode": "3204",
+      "addressCountry": "NZ"
+    },
+    "hours": {
+      "monday": "09:00–16:30",
+      "tuesday": "09:00–16:30",
+      "wednesday": "10:00–18:00",
+      "thursday": "10:00–18:00",
+      "friday": "09:00–15:30",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

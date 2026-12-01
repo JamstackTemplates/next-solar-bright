@@ -1,0 +1,498 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your solar and battery installation business.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "serviceArea": {
+        "type": "string",
+        "title": "Service area",
+        "maxLength": 450,
+        "description": "Enter one area per line. Add a vertical bar (|) followed by suburbs or coverage notes where needed.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Business base",
+        "description": "Use the town or city where you are based. Add a street address only if you want it published.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "Region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "AU"
+            }
+          }
+        },
+        "required": [
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Phone and office hours",
+        "description": "Use 24-hour times such as 09:00–17:00. Leave a day blank if the office is closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "app/layout.tsx": "4179f88a9e7f9d5e38856fbca89f5c1343e44a5cafecb8cb5486c6d8eed41cb9",
+    "components/solar-details.tsx": "c388dbe56d1acdc412af4acd919f2723f0090c84b96f16f68635f0e0bc9fd461",
+    "content/business.ts": "49f639e156d87a06663419d2855ac48156e83dda3e4486a416b524ef3216f892",
+    "content/process.ts": "629ae20b8b89f4eac28c183c1b453881f05602198de2e24f08285946d8ebccd1",
+    "site.config.json": "76ecac83ecf10d8206b117ce98f8402451655b8cb7b0ac9fb09e15be142691c2"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Let the sun pay the power bill.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Fixed-price solar and home batteries for Adelaide homes, installed by our own crew in a day or two.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@sunwardsolar.example\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"(08) 5550 2146\"",
+      "format": "tsValue"
+    },
+    "serviceArea": {
+      "file": "content/business.ts",
+      "format": "tsValue",
+      "find": "\"Adelaide Metro | North to Gawler, south to Sellicks Beach\\nAdelaide Hills | Stirling, Hahndorf, Mount Barker\\nFleurieu Peninsula | McLaren Vale, Victor Harbor, Goolwa\""
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"\\nAdelaide\\nSA\\n5000\\nAU\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<street>[^\\n]*)\\n(?<city>[^\\n]+)\\n(?<region>[^\\n]*)\\n(?<postal>[^\\n]*)\\n(?<country>[A-Z]{2})",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "postalCode": "postal",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressLocality"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressRegion"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.postalCode"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressCountry"
+            ]
+          }
+        ],
+        "unlessEmpty": [
+          "address.addressLocality"
+        ],
+        "empty": ""
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-Fr 08:00–17:30; Sa 09:00–12:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Fr (?<weekdays>[^;]+); Sa (?<saturday>[^;]+)",
+        "fields": {
+          "monday": "weekdays",
+          "tuesday": "weekdays",
+          "wednesday": "weekdays",
+          "thursday": "weekdays",
+          "friday": "weekdays",
+          "saturday": "saturday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "file": "content/business.ts",
+      "find": "\"Fixed-price solar and home batteries for Adelaide homes, installed by our own crew in a day or two.\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "replace": "We design and install rooftop solar and home battery systems. Tell us about your roof and how you use power."
+    },
+    {
+      "file": "content/business.ts",
+      "find": "export const showAdelaideExample = true;",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea"
+      ],
+      "replace": "export const showAdelaideExample = false;"
+    },
+    {
+      "file": "app/layout.tsx",
+      "find": "{ path: \"/og.png\", width: 1200, height: 630 }",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea"
+      ],
+      "replace": "{ path: \"/solar-light.webp\", width: 2400, height: 1792 }"
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"Victoria Square / Tarntanyangga\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": ""
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"By appointment only — no walk-in showroom.\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": ""
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"Sample business for the Jamstacks gallery — all names, prices, accreditation claims and contact details are fictitious.\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea"
+      ],
+      "replace": "Package prices, installation stories and rebates are Australian examples."
+    },
+    {
+      "file": "content/process.ts",
+      "find": "Our own CEC-accredited crew fits the rails, panels, inverter and battery cleanly.",
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea"
+      ],
+      "replace": "The installation team fits the rails, panels, inverter and battery."
+    },
+    {
+      "file": "components/solar-details.tsx",
+      "find": "(\n  <>\n    <span className=\"block\">Adelaide SA 5000</span>\n  </>\n)",
+      "whenChanged": [
+        "address"
+      ],
+      "project": {
+        "parts": [
+          "(\n  <>\n",
+          {
+            "fields": [
+              "address.streetAddress"
+            ],
+            "prefix": "    <span className=\"block\">",
+            "suffix": "</span>\n"
+          },
+          "    <span className=\"block\">",
+          {
+            "fields": [
+              "address.addressLocality",
+              "address.addressRegion",
+              "address.postalCode"
+            ],
+            "separator": " "
+          },
+          "</span>\n  </>\n)"
+        ],
+        "unlessEmpty": [
+          "address.addressLocality"
+        ],
+        "empty": "null"
+      }
+    },
+    {
+      "file": "components/solar-details.tsx",
+      "find": "(\n  <HoursRows />\n)",
+      "whenChanged": [
+        "hours"
+      ],
+      "project": {
+        "parts": [
+          "(\n  <HoursRows />\n)"
+        ],
+        "unlessEmpty": [
+          "hours.monday",
+          "hours.tuesday",
+          "hours.wednesday",
+          "hours.thursday",
+          "hours.friday",
+          "hours.saturday",
+          "hours.sunday"
+        ],
+        "empty": "null"
+      }
+    }
+  ]
+}

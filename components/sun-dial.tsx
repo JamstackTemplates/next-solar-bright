@@ -42,7 +42,7 @@ export function InteractiveSunDial({ frames = dialFrames }: { frames?: readonly 
       <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink bg-ink px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-bg">
         <span className="inline-flex items-center gap-2">
           <span className="inline-block h-2.5 w-2.5 rounded-full bg-sun" aria-hidden="true" />
-          <span>Adelaide Sun-Path Telemetry · Frame {selectedIndex + 1} of {frames.length}</span>
+          <span>Sun-path example · Frame {selectedIndex + 1} of {frames.length}</span>
         </span>
         <span className="rounded-full bg-sun px-3 py-0.5 text-[#1F2A44]">
           {current.isEvening ? '☾ Evening Battery Discharge' : `☀ ${current.sunAngleDeg}° Sun Arc`}

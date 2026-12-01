@@ -3,6 +3,7 @@ import { CertificateStampArt } from '../../components/artwork';
 import { SolarIcon, type SolarIconName } from '../../components/icons';
 import { PageHead } from '../../components/page-head';
 import { QuoteBand } from '../../components/quote-band';
+import { showAdelaideExample } from '../../content/business';
 import { formatReviewDate, rebates } from '../../content/rebates';
 import { absoluteUrl } from '../../lib/paths';
 import { faqStructuredData, jsonLd } from '../../lib/structured-data';
@@ -38,13 +39,14 @@ export default function RebatesPage() {
         }
       >
         <p>
-          Incentive rules shift over time, so we explain how each scheme works in general and show
-          the exact discount applied on the day in your written quote.
+          {showAdelaideExample
+            ? 'Incentive rules shift over time. See how each scheme works and how discounts are shown on a written quote.'
+            : 'The examples below describe Australian rebates. Ask about incentives for your installation when you request a quote.'}
         </p>
       </PageHead>
 
       {/* 3-step visual summary of how point-of-sale discounts work */}
-      <section aria-label="How point-of-sale solar discounts work" className="grain-band bg-bg pt-8 pb-2">
+      {showAdelaideExample && <section aria-label="How point-of-sale solar discounts work" className="grain-band bg-bg pt-8 pb-2">
         <div className="wrap">
           <div className="grid gap-4 md:grid-cols-3">
             <div className="poster-card bg-surface p-5">
@@ -76,7 +78,7 @@ export default function RebatesPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* Category jump bar */}
       <nav aria-label="Rebate FAQ categories" className="bg-bg pt-6 pb-4 no-print">
@@ -170,8 +172,7 @@ export default function RebatesPage() {
                 >
                   {rebates.officialSource.name}
                 </a>
-                . Every written quote from Sunward Solar sets out the exact discount applied before
-                you agree to proceed.
+                . Ask which incentives apply to your installation before accepting a quote.
               </p>
             </div>
           </div>

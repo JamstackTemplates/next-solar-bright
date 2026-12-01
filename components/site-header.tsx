@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { DarkModeToggle } from 'jamstacks';
-import { business } from '../content/business';
+import { business, phoneHref, showAdelaideExample } from '../content/business';
 import { WordmarkSun } from './artwork';
 import { SolarIcon } from './icons';
 import { SiteLink } from './site-link';
@@ -25,8 +25,6 @@ export function SiteHeader() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
-  const telHref = `tel:${business.phone.replace(/[^\d+]/g, '')}`;
-
   return (
     <header className="sticky top-0 z-50 border-b-2 border-ink bg-bg/95 backdrop-blur-xs">
       {/* Top Adelaide solar accreditation & zone strip */}
@@ -34,8 +32,8 @@ export function SiteHeader() {
         <div className="wrap flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 font-bold uppercase tracking-wider">
             <span className="inline-block h-2 w-2 rounded-full border border-ink bg-sun" aria-hidden="true" />
-            <span>CEC-accredited Adelaide crew</span>
-            <span className="hidden text-muted sm:inline">· STC Zone 3 · Fixed written quotes</span>
+            <span>{showAdelaideExample ? 'CEC-accredited Adelaide crew' : 'Solar & battery installation'}</span>
+            <span className="hidden text-muted sm:inline">{showAdelaideExample ? '· STC Zone 3 · Fixed written quotes' : '· Fixed written quotes'}</span>
           </div>
           <div className="flex items-center gap-3 font-semibold text-muted">
             <span className="scene-day-only">☀ Morning sun palette</span>
@@ -48,11 +46,11 @@ export function SiteHeader() {
         {/* Wordmark with rising half-sun */}
         <SiteLink
           href="/"
-          className="group flex shrink-0 items-center gap-2 no-underline hover:no-underline"
+          className="group flex min-w-0 items-center gap-2 no-underline hover:no-underline"
           onClick={() => setMenuOpen(false)}
         >
-          <WordmarkSun className="w-9 h-6 text-ink transition-transform group-hover:-translate-y-0.5 sm:w-10 sm:h-7" />
-          <span className="font-display text-xl leading-none whitespace-nowrap text-ink sm:text-[1.7rem]">
+          <WordmarkSun className="w-9 h-6 shrink-0 text-ink transition-transform group-hover:-translate-y-0.5 sm:w-10 sm:h-7" />
+          <span className="font-display text-xl leading-none text-ink wrap-anywhere sm:text-[1.7rem]">
             {business.name}
           </span>
         </SiteLink>
@@ -67,10 +65,10 @@ export function SiteHeader() {
         </nav>
 
         {/* Right utilities + primary CTA */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
           {business.phone && (
             <a
-              href={telHref}
+              href={phoneHref}
               className="hidden items-center gap-1.5 font-mono text-sm font-bold text-ink no-underline hover:text-accent-ink hover:underline lg:inline-flex"
             >
               <SolarIcon name="phone" className="w-4 h-4 text-accent-ink" />
@@ -121,7 +119,7 @@ export function SiteHeader() {
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
             {business.phone && (
               <a
-                href={telHref}
+                href={phoneHref}
                 className="inline-flex items-center gap-2 font-mono text-sm font-bold text-ink"
               >
                 <SolarIcon name="phone" className="w-4 h-4 text-accent-ink" />

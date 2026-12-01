@@ -10,6 +10,7 @@ import {
 } from '../components/home-sections';
 import { QuoteBand } from '../components/quote-band';
 import { SiteLink } from '../components/site-link';
+import { business, headline, showAdelaideExample } from '../content/business';
 import { savingsAssumptions } from '../content/savings';
 import { absoluteUrl } from '../lib/paths';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
@@ -26,15 +27,8 @@ export default function HomePage() {
     <>
       {/* 1. Hero sun-poster scene */}
       <HomeHero>
-        <HomeHero.Heading>
-          Let the sun pay
-          <br />
-          the power bill.
-        </HomeHero.Heading>
-        <HomeHero.Lede>
-          Fixed-price solar and home batteries for Adelaide homes, installed by our own crew in a
-          day or two.
-        </HomeHero.Lede>
+        <HomeHero.Heading>{headline}</HomeHero.Heading>
+        <HomeHero.Lede>{business.introduction}</HomeHero.Lede>
         <HomeHero.Actions>
           <HomeHero.PrimaryCta>Request a free quote</HomeHero.PrimaryCta>
           <HomeHero.SecondaryCta href="/packages/">Compare packages</HomeHero.SecondaryCta>
@@ -48,7 +42,7 @@ export default function HomePage() {
         <DayOnSolarBand.Header
           eyebrow="A day on solar"
           heading="Morning light, midday export, evening on battery"
-          lede="Follow how a solar and battery home shifts daytime Adelaide sunshine into the hours you actually cook, cool and unwind."
+          lede="Follow how a solar and battery home shifts daytime sunshine into the hours you actually cook, cool and unwind."
           action={
             <SiteLink href="/savings/" className="button button-quiet">
               See how the savings work →
@@ -62,7 +56,9 @@ export default function HomePage() {
         <DayOnSolarBand.Header
           eyebrow="Rooftop rack"
           heading="Clear packages, no mystery pricing"
-          lede="Every figure is a “from” price in AUD, includes GST, and already deducts the federal STC point-of-sale discount."
+          lede={showAdelaideExample
+            ? 'Every figure is a “from” price in AUD, includes GST, and already deducts the federal STC point-of-sale discount.'
+            : 'Compare example system sizes and prices in AUD before requesting a quote for your home.'}
           action={
             <SiteLink href="/packages/" className="button button-quiet">
               Compare all packages →
@@ -153,24 +149,22 @@ export default function HomePage() {
           <div>
             <p className="eyebrow">Recent rooftops</p>
             <h2 className="mt-1.5 text-3xl leading-tight text-ink sm:text-4xl">
-              Fresh off our tools
+              {showAdelaideExample ? 'Fresh off our tools' : 'Example installations'}
             </h2>
             <p className="mt-2 text-base text-muted">
-              A sample of recent residential panel and battery installs across Adelaide, the Hills
-              and the Fleurieu.
+              Residential panel and battery installations for a range of roof types.
             </p>
           </div>
         }
         areaHeading={
           <div>
             <p className="eyebrow">Where we work</p>
-            <h2 className="mt-1.5 text-3xl text-ink">Across Adelaide &amp; surrounds</h2>
+            <h2 className="mt-1.5 text-3xl text-ink">Our service areas</h2>
           </div>
         }
         areaBody={
           <p>
-            Our own installers travel daily across metro Adelaide, the Adelaide Hills and the
-            Fleurieu Peninsula — no sub-contracted mystery vans.
+            Check the areas we cover before requesting a quote.
           </p>
         }
       />
@@ -182,7 +176,9 @@ export default function HomePage() {
           Rebates, without the fine-print fog
         </h2>
         <p className="mt-3 text-base text-muted">
-          We lodge the paperwork and show the exact point-of-sale discount in your written quote.
+          {showAdelaideExample
+            ? 'We lodge the paperwork and show the exact point-of-sale discount in your written quote.'
+            : 'See how the Australian rebate example works and ask which incentives apply to your installation.'}
         </p>
         <div className="mt-5">
           <SiteLink href="/rebates/" className="button button-quiet">

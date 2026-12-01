@@ -586,7 +586,7 @@ export function AdelaideRegionMapArt({ className = 'w-full h-auto block' }: { cl
       viewBox="0 0 340 165"
       fill="none"
       role="img"
-      aria-label="Illustrated map of Sunward Solar service zones across Adelaide Metro, Adelaide Hills and the Fleurieu Peninsula"
+      aria-label="Illustrated map of Adelaide Metro, Adelaide Hills and the Fleurieu Peninsula"
       className={className}
     >
       {/* Gulf St Vincent water at west */}

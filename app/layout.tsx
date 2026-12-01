@@ -13,29 +13,31 @@ import { site } from '../lib/site';
 import './tailwind.input.css';
 
 const description = site.description || business.introduction;
-const ogImage = site.url ? `${site.url}/og.png` : asset('/og.png');
+const title = `${business.name} — Solar & home batteries`;
+const socialImage = { path: "/og.png", width: 1200, height: 630 };
+const ogImage = asset(socialImage.path);
 
 export const metadata: Metadata = {
-  title: { default: `${business.name} — Solar & batteries for Adelaide homes`, template: `%s — ${business.name}` },
+  title: { default: title, template: `%s — ${business.name}` },
   description,
   ...(site.url ? { metadataBase: new URL(`${site.url}/`) } : {}),
   openGraph: {
     type: 'website',
     siteName: business.name,
-    title: `${business.name} — Solar & batteries for Adelaide homes`,
+    title,
     description,
     images: [
       {
         url: ogImage,
-        width: 1200,
-        height: 630,
-        alt: 'Sunward Solar — Solar & batteries for Adelaide homes',
+        width: socialImage.width,
+        height: socialImage.height,
+        alt: title,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${business.name} — Solar & batteries for Adelaide homes`,
+    title,
     description,
     images: [ogImage],
   },

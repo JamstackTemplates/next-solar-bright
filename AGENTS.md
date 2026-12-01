@@ -18,7 +18,10 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 ## Structure and content
 
 File ownership for this website (Sunward Solar / Solar Bright):
-- `content/business.ts`: business name, email, phone, Adelaide location note, service areas, weekly opening hours and Contact checklist.
+- `content/business.ts`: bindable homepage headline and introduction, email, phone, base, service
+  areas and weekly opening hours, plus the Contact checklist.
+- `components/solar-details.tsx`: projected address and hours display. Refresh the setup hashes
+  after changing a reviewed source file.
 - `content/packages.ts`: residential solar/battery packages (`fromPriceAud`, `availability`, `featured`, specs), add-ons and validation (`validatePackages`). Most frequently edited by the owner.
 - `content/savings.ts`: illustrative Adelaide tariff/yield assumptions and six Sun-path Dial frames (`validateSavings`).
 - `content/rebates.ts`: `lastReviewed` date, FAQ categories and answers (`validateRebates`); never state a current rebate dollar amount as fact.
@@ -29,7 +32,7 @@ File ownership for this website (Sunward Solar / Solar Bright):
 - `lib/structured-data.ts`: `HomeAndConstructionBusiness` and `FAQPage` JSON-LD derived from content.
 
 Keep the provisioner's `site.config.json` shape: name, description, domain, optional timeZone,
-jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
+jamstacks.siteId/cdnUrl and optional provisioningId. The setup form writes the name, description and time zone there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
 ## Styling: Tailwind CSS v4

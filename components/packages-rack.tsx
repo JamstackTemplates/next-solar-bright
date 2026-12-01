@@ -1,5 +1,6 @@
 'use client';
 
+import { business, showAdelaideExample } from '../content/business';
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import {
   HERO_FEATURED_PACKAGE_ID,
@@ -123,7 +124,7 @@ export function PackagePlate({
             {approxRoofM2 ? `~${approxRoofM2} m² roof footprint (${pkg.panelCount} modules)` : 'Wall or garage floor mount'}
           </span>
           {estDailyKwh ? (
-            <span className="text-leaf">~{estDailyKwh} kWh/day Adelaide avg</span>
+            <span className="text-leaf">~{estDailyKwh} kWh/day · Adelaide example</span>
           ) : (
             <span className="text-leaf">AC-coupled storage</span>
           )}
@@ -274,7 +275,7 @@ export function PackagesRackAndTable({ items = packages }: { items?: readonly So
         >
           <span className="inline-block h-2.5 w-2.5 rounded-full bg-sun border border-ink" />
           <span>12° Rooftop Mounting Rail · Cyclone-rated framing</span>
-          <span className="ml-auto hidden text-muted sm:inline">Adelaide STC Zone 3</span>
+          {showAdelaideExample && <span className="ml-auto hidden text-muted sm:inline">Adelaide STC Zone 3</span>}
         </div>
 
         <div className="relative grid gap-6 md:grid-cols-2">
@@ -306,7 +307,7 @@ export function PackagesRackAndTable({ items = packages }: { items?: readonly So
         >
           <table className="spec-table">
             <caption id="spec-table-caption">
-              Sunward Solar package specifications — “from” prices in AUD, inc GST, after the STC discount
+              {showAdelaideExample ? business.name : 'Australian example'} package specifications — “from” prices in AUD, inc GST, after the STC discount
             </caption>
             <thead>
               <tr>

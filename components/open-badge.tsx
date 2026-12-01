@@ -5,7 +5,7 @@ import { openingStatus, phoneOpeningLabel, type OpeningHours } from '../lib/hour
 import { site } from '../lib/site';
 
 /**
- * Browser-only live phone hours badge in Australia/Adelaide (refreshes every minute).
+ * Browser-only live phone hours badge in the configured time zone (refreshes every minute).
  * Static / no-JS copy stays neutral so prerendered HTML never ships stale open/closed claims.
  */
 export function OpenBadge({
@@ -15,14 +15,15 @@ export function OpenBadge({
   hours: readonly OpeningHours[];
   tone?: 'surface' | 'footer';
 }) {
-  const [label, setLabel] = useState('Mon–Fri 8:00 am–5:30 pm · Sat 9:00 am–12:00 pm');
+  const [label, setLabel] = useState('See phone hours');
   const [state, setState] = useState<'open' | 'closed' | 'unknown'>('unknown');
 
   useEffect(() => {
+    if (!site.timeZone) return;
     const update = () => {
-      const zone = site.timeZone || 'Australia/Adelaide';
-      setLabel(phoneOpeningLabel(hours, zone));
-      setState(openingStatus(hours, zone).state);
+      const now = new Date();
+      setLabel(phoneOpeningLabel(hours, site.timeZone, now));
+      setState(openingStatus(hours, site.timeZone, now).state);
     };
     update();
     const timer = setInterval(update, 60_000);

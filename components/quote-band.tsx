@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { business } from '../content/business';
+import { business, phoneHref } from '../content/business';
 import { SolarIcon } from './icons';
 import { OpenBadge } from './open-badge';
 import { SiteLink } from './site-link';
@@ -7,27 +7,25 @@ import { SiteLink } from './site-link';
 type ContentProps = { children: ReactNode };
 
 function QuoteBandSection({ children }: ContentProps) {
-  const telHref = `tel:${business.phone.replace(/[^\d+]/g, '')}`;
-
   return (
     <section className="grain-band bg-bg py-14 sm:py-20">
       <div className="wrap">
         <div className="poster-card relative overflow-hidden bg-surface p-7 sm:p-10 md:flex md:items-center md:justify-between md:gap-8">
           <div className="max-w-xl">{children}</div>
 
-          <div className="mt-6 flex flex-col items-start gap-3 md:mt-0 md:items-end">
+          <div className="mt-6 flex flex-col items-start gap-3 md:mt-0 md:min-w-0 md:items-end">
             {business.phone && (
               <a
-                href={telHref}
+                href={phoneHref}
                 className="inline-flex items-center gap-2 font-mono text-lg font-bold text-ink no-underline hover:text-accent-ink hover:underline"
               >
                 <SolarIcon name="phone" className="w-5 h-5 text-accent-ink" />
                 <span>{business.phone}</span>
               </a>
             )}
-            <OpenBadge hours={business.hours} />
-            <p className="font-mono text-xs text-muted">
-              Or email{' '}
+            {business.phone && business.hours.length > 0 && <OpenBadge hours={business.hours} />}
+            <p className="font-mono text-xs text-muted wrap-anywhere">
+              {business.phone ? 'Or email ' : 'Email '}
               <a href={`mailto:${business.email}`} className="text-link">
                 {business.email}
               </a>

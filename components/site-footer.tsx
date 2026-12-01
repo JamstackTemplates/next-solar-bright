@@ -1,12 +1,11 @@
-import { business } from '../content/business';
+import { business, phoneHref } from '../content/business';
 import { SunriseHorizonDivider, WordmarkSun } from './artwork';
 import { SolarIcon } from './icons';
 import { OpenBadge } from './open-badge';
 import { SiteLink } from './site-link';
+import { baseAddressLines, OfficeHours } from './solar-details';
 
 export function SiteFooter() {
-  const telHref = `tel:${business.phone.replace(/[^\d+]/g, '')}`;
-
   return (
     <footer className="mt-0">
       <SunriseHorizonDivider
@@ -16,15 +15,15 @@ export function SiteFooter() {
       />
 
       <div className="bg-footer-bg text-footer-ink pt-10 pb-8">
-        <div className="wrap grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="wrap grid gap-10 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
           {/* Column 1: Brand + Navigation */}
           <div>
             <SiteLink
               href="/"
               className="inline-flex items-center gap-2.5 text-footer-ink no-underline hover:no-underline"
             >
-              <WordmarkSun className="w-9 h-6 text-footer-accent" />
-              <span className="font-display text-2xl">{business.name}</span>
+              <WordmarkSun className="w-9 h-6 shrink-0 text-footer-accent" />
+              <span className="font-display text-2xl wrap-anywhere">{business.name}</span>
             </SiteLink>
             <nav aria-label="Footer" className="mt-4 flex flex-col gap-2 text-sm">
               <SiteLink href="/" className="text-footer-muted hover:text-footer-accent">
@@ -60,47 +59,32 @@ export function SiteFooter() {
                   <span className="wrap-anywhere">{business.email}</span>
                 </a>
               </li>
-              <li>
+              {business.phone && <li>
                 <a
-                  href={telHref}
+                  href={phoneHref}
                   className="inline-flex items-center gap-2 font-mono text-footer-ink hover:text-footer-accent"
                 >
                   <SolarIcon name="phone" className="w-4 h-4 text-footer-accent" />
                   <span>{business.phone}</span>
                 </a>
-              </li>
-              <li className="text-footer-muted">
-                {business.location.summary}. {business.location.appointmentNote}
-              </li>
+              </li>}
+              {baseAddressLines && <li className="text-footer-muted">
+                <address className="not-italic wrap-anywhere">{baseAddressLines}</address>
+                {business.appointmentNote && <p className="mt-1">{business.appointmentNote}</p>}
+              </li>}
             </ul>
           </div>
 
-          {/* Column 3: Phone & office hours + OpenBadge */}
-          <div>
+          {business.hours.length > 0 && <div>
             <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-footer-accent">
-              Phone hours (Adelaide)
+              {business.phone ? 'Phone hours' : 'Office hours'}
             </h2>
-            <dl className="mt-4 space-y-1.5 font-mono text-xs text-footer-muted">
-              <div className="flex justify-between gap-4">
-                <dt>Mon – Fri</dt>
-                <dd className="text-footer-ink">8:00 am – 5:30 pm</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt>Saturday</dt>
-                <dd className="text-footer-ink">9:00 am – 12:00 pm</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt>Sunday</dt>
-                <dd className="text-footer-ink">Closed</dd>
-              </div>
-            </dl>
-            <div className="mt-4">
-              <OpenBadge hours={business.hours} tone="footer" />
-            </div>
-          </div>
+            <OfficeHours className="mt-4 space-y-1.5 font-mono text-xs text-footer-muted" />
+            {business.phone && <div className="mt-4"><OpenBadge hours={business.hours} tone="footer" /></div>}
+          </div>}
 
-          {/* Column 4: Service Area */}
-          <div>
+          {/* Service area */}
+          {business.serviceArea.length > 0 && <div>
             <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-footer-accent">
               Service area
             </h2>
@@ -109,13 +93,13 @@ export function SiteFooter() {
                 <li key={area.id} className="flex items-start gap-2">
                   <SolarIcon name="map-pin" className="mt-0.5 w-4 h-4 shrink-0 text-footer-accent" />
                   <div>
-                    <span className="font-semibold text-footer-ink">{area.region}</span>
-                    <span className="block text-xs text-footer-muted">{area.places}</span>
+                    <span className="font-semibold text-footer-ink wrap-anywhere">{area.region}</span>
+                    {area.places && <span className="block text-xs text-footer-muted wrap-anywhere">{area.places}</span>}
                   </div>
                 </li>
               ))}
             </ul>
-          </div>
+          </div>}
         </div>
 
         {/* Panel-grid decorative strip */}

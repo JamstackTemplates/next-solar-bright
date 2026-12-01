@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { business } from '../content/business';
+import { business, showAdelaideExample } from '../content/business';
 import { formatInstallMonth, installs } from '../content/installs';
 import {
   getFeaturedPackages,
@@ -23,6 +23,7 @@ import {
 import { SolarIcon } from './icons';
 import { PackagePlate } from './packages-rack';
 import { SiteLink } from './site-link';
+import { baseAddressLines } from './solar-details';
 import { SunDialSvg } from './sun-dial-svg';
 
 type ContentProps = { children: ReactNode };
@@ -49,7 +50,7 @@ function HomeHeroSection({ children }: ContentProps) {
               <div
                 className="hero-rooftop-art aspect-[2400/1792] max-h-[34vh] w-full bg-sky bg-cover bg-center sm:max-h-[42vh] lg:max-h-none"
                 role="img"
-                aria-label="Illustrated Adelaide bungalow with rooftop solar panels, a home battery and an electric car beneath a striped sun"
+                aria-label="Illustrated bungalow with rooftop solar panels, a home battery and an electric car beneath a striped sun"
                 style={{
                   '--hero-light-image': `url(${asset('/solar-light.webp')})`,
                   '--hero-dark-image': `url(${asset('/solar-dark.webp')})`,
@@ -57,10 +58,10 @@ function HomeHeroSection({ children }: ContentProps) {
               />
               {/* Screen-printed poster plate caption strip */}
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t-2 border-ink bg-surface px-4 py-2 font-mono text-[0.7rem] font-bold uppercase tracking-wider text-ink">
-                <span>FIG. 01 — ADELAIDE SOLAR + STORAGE</span>
-                <span className="rounded-full border border-ink bg-sun px-2.5 py-0.5 text-[#1F2A44]">
+                <span>FIG. 01 — SOLAR + STORAGE</span>
+                {showAdelaideExample && <span className="rounded-full border border-ink bg-sun px-2.5 py-0.5 text-[#1F2A44]">
                   STC ZONE 3 · ~4.3 kWh/kW/DAY
-                </span>
+                </span>}
               </div>
             </div>
           </div>
@@ -74,14 +75,17 @@ function HomeHeroSection({ children }: ContentProps) {
   );
 }
 
-function HeroHeading({ children }: ContentProps) {
+function HeroHeading({ children }: { children: string }) {
+  const size = children.length > 65
+    ? 'text-[clamp(2.25rem,3.8vw,3.7rem)]'
+    : 'text-[clamp(2.6rem,4.85vw,4.65rem)]';
   return (
     <div>
       <p className="mb-2.5 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-surface-elevated px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-ink shadow-[0_2px_0_var(--ink)]">
         <span className="inline-block h-2.5 w-2.5 rounded-full border border-ink bg-sun" aria-hidden="true" />
-        <span>Adelaide solar &amp; battery specialists</span>
+        <span>{business.location ? business.location.locality + ' solar & battery specialists' : 'Solar & battery specialists'}</span>
       </p>
-      <h1 className="text-[clamp(2.6rem,4.85vw,4.65rem)] leading-[0.97] text-ink">
+      <h1 className={`${size} leading-[0.97] text-ink text-balance wrap-anywhere`}>
         {children}
       </h1>
     </div>
@@ -90,7 +94,7 @@ function HeroHeading({ children }: ContentProps) {
 
 function HeroLede({ children }: ContentProps) {
   return (
-    <p className="mt-3 max-w-lg text-base font-medium leading-snug text-ink/90 sm:mt-5 sm:text-xl">
+    <p className="mt-3 max-w-lg text-base font-medium leading-snug text-ink/90 wrap-anywhere sm:mt-5 sm:text-xl">
       {children}
     </p>
   );
@@ -127,19 +131,19 @@ function HeroPriceTag() {
           className="swing-tag no-underline hover:no-underline hover:brightness-95"
         >
           <span className="font-mono text-xs font-bold uppercase tracking-wider">
-            Most popular · {heroPkg.name} {heroPkg.systemKw} kW + {heroPkg.batteryKwh} kWh
+            {showAdelaideExample ? 'Most popular' : 'Example package'} · {heroPkg.name} {heroPkg.systemKw} kW + {heroPkg.batteryKwh} kWh
           </span>
           <span className="mt-0.5 flex flex-wrap items-baseline gap-2">
             <span className="font-display text-2xl leading-none">
               from {formatAud(heroPkg.fromPriceAud)}
             </span>
-            <span className="font-mono text-[0.72rem] font-bold">({PRICING_LABEL_SHORT})</span>
+            <span className="font-mono text-[0.72rem] font-bold">({showAdelaideExample ? PRICING_LABEL_SHORT : 'AUD example'})</span>
           </span>
         </SiteLink>
       </div>
 
-      {/* Tactile Adelaide installer credentials strip */}
-      <dl className="grid grid-cols-3 gap-2.5 rounded-2xl border-2 border-ink bg-surface-elevated/95 p-3 shadow-[0_3px_0_var(--ink)] max-w-lg">
+      {/* Credentials on the gallery example */}
+      {showAdelaideExample && <dl className="grid grid-cols-3 gap-2.5 rounded-2xl border-2 border-ink bg-surface-elevated/95 p-3 shadow-[0_3px_0_var(--ink)] max-w-lg">
         <div className="border-r border-line pr-2">
           <dt className="font-mono text-[0.65rem] font-bold uppercase tracking-wider text-muted">Install crew</dt>
           <dd className="mt-0.5 font-mono text-xs font-bold text-ink">Own CEC team</dd>
@@ -152,7 +156,7 @@ function HeroPriceTag() {
           <dt className="font-mono text-[0.65rem] font-bold uppercase tracking-wider text-muted">Workmanship</dt>
           <dd className="mt-0.5 font-mono text-xs font-bold text-ink">10-yr warranty</dd>
         </div>
-      </dl>
+      </dl>}
     </div>
   );
 }
@@ -303,7 +307,7 @@ export function FeaturedRackBand({ children }: ContentProps) {
               <span className="inline-block h-2.5 w-2.5 rounded-full bg-sun border border-ink" />
               <span>Featured Rooftop Rack · 12° pitch · Cyclone-rated rails</span>
             </span>
-            <span className="hidden text-muted sm:inline">STC Zone 3 (Adelaide)</span>
+            {showAdelaideExample && <span className="hidden text-muted sm:inline">STC Zone 3 (Adelaide)</span>}
           </div>
 
           {/* Asymmetric 2-column grid (hero featured package spans left column on desktop, two stacked on right) */}
@@ -311,7 +315,7 @@ export function FeaturedRackBand({ children }: ContentProps) {
             {second && (
               <div className="lg:row-span-2 flex flex-col">
                 <div className="mb-2.5 inline-flex items-center gap-2 self-start rounded-full border-2 border-ink bg-sun px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#1F2A44] shadow-[0_2px_0_var(--ink)]">
-                  <span>★ Most popular Adelaide bundle</span>
+                  <span>★ Featured bundle</span>
                 </div>
                 <div className="flex-1">
                   <PackagePlate pkg={second} featuredLayout />
@@ -509,9 +513,10 @@ export function RecentInstallsBand({
   areaHeading: ReactNode;
   areaBody: ReactNode;
 }) {
+  const showServiceArea = business.serviceArea.length > 0 || Boolean(baseAddressLines);
   return (
     <section className="grain-band bg-bg py-14 sm:py-20">
-      <div className="wrap grid gap-12 lg:grid-cols-[1.25fr_0.85fr] lg:items-start">
+      <div className={`wrap grid gap-12 lg:items-start ${showServiceArea ? 'lg:grid-cols-[1.25fr_0.85fr]' : ''}`}>
         {/* Left: Recent installs strung as job tags */}
         <div>
           {installsHeading}
@@ -563,15 +568,13 @@ export function RecentInstallsBand({
         </div>
 
         {/* Right: Stylised Adelaide service area map & region list with drawn pins (no map embed) */}
-        <aside className="poster-card bg-surface p-6 sm:p-8">
+        {showServiceArea && <aside className="poster-card bg-surface p-6 sm:p-8">
           {areaHeading}
-          <div className="mt-2 text-sm text-muted">{areaBody}</div>
+          {business.serviceArea.length > 0 && <div className="mt-2 text-sm text-muted">{areaBody}</div>}
 
-          <div className="mt-5">
-            <AdelaideRegionMapArt />
-          </div>
+          {showAdelaideExample && <div className="mt-5"><AdelaideRegionMapArt /></div>}
 
-          <ul className="mt-5 space-y-3.5">
+          {business.serviceArea.length > 0 && <ul className="mt-5 space-y-3.5">
             {business.serviceArea.map(area => (
               <li
                 key={area.id}
@@ -579,17 +582,19 @@ export function RecentInstallsBand({
               >
                 <SolarIcon name="map-pin" className="mt-0.5 w-6 h-6 shrink-0 text-primary" />
                 <div>
-                  <h3 className="text-xl text-ink">{area.region}</h3>
-                  <p className="mt-0.5 text-sm text-muted">{area.places}</p>
+                  <h3 className="text-xl text-ink wrap-anywhere">{area.region}</h3>
+                  {area.places && <p className="mt-0.5 text-sm text-muted wrap-anywhere">{area.places}</p>}
                 </div>
               </li>
             ))}
-          </ul>
+          </ul>}
 
-          <p className="mt-5 font-mono text-xs text-muted">
-            {business.location.summary} ({business.location.landmark}). {business.location.appointmentNote}
-          </p>
-        </aside>
+          {baseAddressLines && <address className="mt-5 font-mono text-xs text-muted not-italic wrap-anywhere">
+            {baseAddressLines}
+            {business.landmark && <p className="mt-1">{business.landmark}</p>}
+            {business.appointmentNote && <p className="mt-1">{business.appointmentNote}</p>}
+          </address>}
+        </aside>}
       </div>
     </section>
   );
